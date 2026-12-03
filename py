@@ -74,15 +74,14 @@ input[type=range]{width:180px}
 </div>
 
 <script type="py">
-# =============================================================
-#  PROTOTIPE AUTOKOREKSI ECU BERBASIS CO2 (Python di dalam HTML)
+#  PROTOTIPE AUTOKOREKSI ECU BERBASIS CO2 
 #  Materi: operasi, array (list), if, fungsi
-# =============================================================
+
 import random
 from pyscript import document, window
 from pyodide.ffi import create_proxy
 
-# ---------- Nilai teoritis bensin (CH1,87) ----------
+# Nilai teoritis bensin (CH1,87)
 AFR_TEORI = 14.7
 Y_H = 1.87                 # atom H per atom C
 A_O2 = 1 + Y_H / 4         # mol O2 per mol bahan bakar (stoikiometris)
@@ -120,20 +119,20 @@ def batas(x, bawah, atas):
     return x
 
 
-# ---------- Data (state) ----------
+# Data (state) 
 mesin = {"tps": 0.0, "tps_lalu": 0.0, "tps_lalu_ecu": 0.0,"rpm": 800.0, "co2": CO2_TEORI, "lam": 1.0,
          "udara": 0.0, "bb": 0.0, "injektor": 0.90}
 ecu = {"faktor": 1.0, "auto": True, "kthr": True, "cabang": "miskin", "langkah": 0.0,
        "co2_lalu": None, "hitung": 0, "jumlah": 0.0, "n": 0, "transien": 0, "status": ""}
 tombol = {"naik": False, "turun": False, "tahan": False, "target": None}
-riwayat_co2 = []           # array untuk grafik
+riwayat_co2 = []           # array grafik
 riwayat_tps = []
 
 
-# ---------- Throttle ----------
+# Throttle 
 def gerak_throttle():
     tps = mesin["tps"]
-    if tombol["target"] is not None:               # menuju bukaan yang diketik
+    if tombol["target"] is not None:               # bukaan yang diketik
         selisih = tombol["target"] - tps
         if abs(selisih) <= 5:
             tps = tombol["target"]
@@ -151,7 +150,7 @@ def gerak_throttle():
     mesin["tps"] = batas(tps, 0, 100)
 
 
-# ---------- Mesin ----------
+# mesin 
 def langkah_mesin(bb_perintah, perubahan_tps):
     rpm_target = 800 + 55 * mesin["tps"]
     mesin["rpm"] = mesin["rpm"] + (rpm_target - mesin["rpm"]) * 0.08
@@ -172,7 +171,7 @@ def langkah_mesin(bb_perintah, perubahan_tps):
     mesin["co2"] = mesin["co2"] + (target - mesin["co2"]) * 0.3 + random.uniform(-0.02, 0.02)
 
 
-# ---------- ECU ----------
+# ECU 
 def koreksi_throttle(perubahan_tps):
     """Gas ditarik -> tambah bensin sesaat, gas dilepas -> kurangi."""
     if not ecu["kthr"]:
@@ -242,7 +241,7 @@ def langkah_ecu():
     return bb, perubahan_tps
 
 
-# ---------- Tampilan ----------
+# Tampilan 
 def angka(x, d):
     return f"{x:.{d}f}".replace(".", ",")
 
@@ -323,7 +322,7 @@ def perbarui_tampilan():
     kurva_riwayat()
 
 
-# ---------- Loop utama ----------
+# loop utama 
 hitung_tampil = 0
 
 
@@ -343,7 +342,7 @@ def tiap_langkah(*args):
         perbarui_tampilan()
 
 
-# ---------- Tombol ----------
+# tombol 
 def tekan(nama, nilai):
     def fungsi(event):
         event.preventDefault()
